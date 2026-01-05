@@ -1,4 +1,32 @@
 const express = require("express");
 const router = express.Router();
+const validUrl = require("valid-url");
+const { nanoid } = require("nanoid");
+const Url = require("../models/Url");
+
+router.post("/shorten", async (req, res) => {
+  const { originalUrl } = req.body;
+
+  if (!originalUrl) {
+    return res.status(400).json({ error: "URL is required" });
+  }
+
+  if (!validUrl.isUri(originalUrl)) {
+    return res.status(400).json({ error: "Invalid URL" });
+  }
+
+  try {
+    let existing = await Url.findOne({ originalUrl });
+    if (existing) return res.json(existing);
+
+    const shortCode = nanoid(7);
+    const url = new Url({ originalUrl, shortCode });
+    await url.save();
+
+    res.status(201).json(url);
+  } catch (err) {
+    res.status(500).json({ error: "Server error" });
+  }
+});
 
 module.exports = router;
