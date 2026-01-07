@@ -9,6 +9,8 @@ app.use(express.json());
 const connectDB = require("./config/db");
 connectDB();
 
+const apiLimiter = require("./middleware/rateLimiter");
+
 app.use("/api/url", require("./routes/url"));
 app.use("/", require("./routes/redirect"));
 
