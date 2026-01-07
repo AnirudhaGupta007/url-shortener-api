@@ -53,4 +53,14 @@ router.get("/stats/:code", async (req, res) => {
   }
 });
 
+router.delete("/:code", async (req, res) => {
+  try {
+    const url = await Url.findOneAndDelete({ shortCode: req.params.code });
+    if (!url) return res.status(404).json({ error: "URL not found" });
+    res.json({ message: "URL deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
 module.exports = router;
