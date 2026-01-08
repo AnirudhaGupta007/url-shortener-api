@@ -19,7 +19,12 @@ router.post("/shorten", async (req, res) => {
     let existing = await Url.findOne({ originalUrl });
     if (existing) return res.json(existing);
 
-    const shortCode = nanoid(7);
+    const shortCode = req.body.customCode || nanoid(7);
+
+    const codeExists = await Url.findOne({ shortCode });
+    if (codeExists) {
+      return res.status(409).json({ error: "Short code already taken" });
+    }
     const url = new Url({ originalUrl, shortCode });
     await url.save();
 
