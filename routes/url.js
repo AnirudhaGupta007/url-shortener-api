@@ -28,7 +28,11 @@ router.post("/shorten", async (req, res) => {
     const url = new Url({ originalUrl, shortCode });
     await url.save();
 
-    res.status(201).json(url);
+    const baseUrl = process.env.BASE_URL || `${req.protocol}://${req.get("host")}`;
+    res.status(201).json({
+      ...url.toObject(),
+      shortUrl: `${baseUrl}/${url.shortCode}`,
+    });
   } catch (err) {
     res.status(500).json({ error: "Server error" });
   }
