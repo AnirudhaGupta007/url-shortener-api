@@ -11,6 +11,19 @@ connectDB();
 
 const apiLimiter = require("./middleware/rateLimiter");
 
+app.get("/api", (req, res) => {
+  res.json({
+    message: "URL Shortener API",
+    endpoints: {
+      shorten: "POST /api/url/shorten",
+      list: "GET /api/url",
+      stats: "GET /api/url/stats/:code",
+      redirect: "GET /:code",
+      delete: "DELETE /api/url/:code",
+    },
+  });
+});
+
 app.use("/api/url", require("./routes/url"));
 app.use("/", require("./routes/redirect"));
 
