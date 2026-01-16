@@ -35,3 +35,16 @@ npm run dev
 - MongoDB + Mongoose
 - nanoid for code generation
 - express-rate-limit
+
+## Usage Example
+```bash
+# Shorten a URL
+curl -X POST http://localhost:3000/api/url/shorten \
+  -H 'Content-Type: application/json' \
+  -d '{"originalUrl": "https://example.com/very/long/url"}'
+
+# With custom code
+curl -X POST http://localhost:3000/api/url/shorten \
+  -H 'Content-Type: application/json' \
+  -d '{"originalUrl": "https://example.com", "customCode": "mylink"}'
+```
